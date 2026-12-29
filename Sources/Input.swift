@@ -163,6 +163,11 @@ final class Input: ObservableObject {
 }
 
 final class PhotoSurface: NSView {
+    #if CAPTURE
+    // The test panel stays inactive. AppKit can otherwise swallow a posted
+    // mouse-down as an activation click before the surface sees it.
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    #endif
     weak var router: Input?
     override var mouseDownCanMoveWindow: Bool { false }
     override func mouseDown(with event: NSEvent) { router?.begin(event, in: self, mouse: true) }
